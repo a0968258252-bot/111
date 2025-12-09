@@ -1,0 +1,83 @@
+import random
+import time
+
+# 遊戲參數設定
+MAX_GUESSES = 7
+SECRET_RANGE = (1, 100)
+DISCOUNT_CODE = "GITHUB-GAME-2025"
+
+def game_loop():
+    """主遊戲邏輯：隨機選擇數字並讓玩家猜測。"""
+    
+    # 1. 隨機生成秘密數字
+    secret_number = random.randint(SECRET_RANGE[0], SECRET_RANGE[1])
+    guesses_taken = 0
+    
+    # 設置遊戲結果標誌
+    is_winner = False
+
+    # 2. 歡迎訊息與說明
+    print("=" * 40)
+    print("       歡迎來到數字猜謎遊戲！      ")
+    print("=" * 40)
+    print(f"我已選好一個介於 {SECRET_RANGE[0]} 到 {SECRET_RANGE[1]} 之間的數字。")
+    print(f"您總共有 {MAX_GUESSES} 次猜測機會。祝您好運！\n")
+    
+    # 3. 進入猜測循環
+    while guesses_taken < MAX_GUESSES:
+        
+        # 顯示剩餘次數
+        print(f"--- 第 {guesses_taken + 1} 次猜測 (剩餘 {MAX_GUESSES - guesses_taken} 次) ---")
+        guess = ""
+        
+        # 輸入驗證循環
+        while True:
+            try:
+                # 提示玩家輸入
+                guess = input("請輸入您的猜測數字: ")
+                guess = int(guess)
+                
+                # 檢查是否在合法範圍內
+                if guess < SECRET_RANGE[0] or guess > SECRET_RANGE[1]:
+                    print(f"數字必須介於 {SECRET_RANGE[0]} 到 {SECRET_RANGE[1]} 之間，請重新輸入。")
+                    continue # 回到內層循環開頭
+                
+                break # 數字有效，跳出內層循環
+            except ValueError:
+                # 處理非數字輸入
+                print("輸入錯誤：請輸入一個有效的整數數字。")
+
+        guesses_taken += 1
+
+        # 4. 提供回饋
+        if guess < secret_number:
+            print("太低了！請再試一次。")
+        elif guess > secret_number:
+            print("太高了！請再試一次。")
+        else:
+            # 猜中了
+            is_winner = True
+            break # 跳出外層循環
+
+    # 5. 遊戲結束處理及折扣券發放
+    print("\n" + "=" * 40)
+    
+    if is_winner:
+        print(f"🎉 恭喜！您在第 {guesses_taken} 次就猜中了秘密數字：{secret_number}！")
+        print("\n🏆 獲勝者特別獎勵折扣券 🏆")
+        print("此代碼可享 **全店商品 8 折優惠**！")
+    else:
+        print(f"😢 很可惜，您用完了 {MAX_GUESSES} 次機會。")
+        print(f"秘密數字是 {secret_number}。下次會更好的！")
+        print("\n🎁 參與者折扣券 🎁")
+        print("此代碼可享 **全店商品 9 折優惠**！")
+    
+    # 統一顯示折扣券代碼
+    print("-" * 40)
+    print(f"您的折扣券代碼是：【 {DISCOUNT_CODE} 】")
+    print("-" * 40)
+    print("感謝您的遊玩！")
+    print("=" * 40)
+
+if __name__ == "__main__":
+    game_loop()
